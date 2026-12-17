@@ -2010,3 +2010,990 @@ Folder Structure
 \frontend\src\theme
 \frontend\src\types
 
+
+1. Executive Summary 
+
+Business Challenge 
+
+Macro Economic Variable (MEV) selection is one of the most critical and subjective activities within IFRS 9 model development. 
+
+Current challenges include: 
+
+Manual analysis using Excel and Python scripts 
+
+Dependency on analyst expertise 
+
+Inconsistent variable selection approaches 
+
+Limited documentation and auditability 
+
+Difficulty explaining decisions to validators and regulators 
+
+Long model development cycles 
+
+A typical model developer runs Pearson Correlation analysis and manually interprets outputs to select variables such as: 
+
+GDP Growth 
+
+Inflation 
+
+Unemployment 
+
+House Price Index 
+
+Interest Rates 
+
+This process becomes increasingly complex when multiple economic variables and longer historical time-series datasets are involved. 
+
+ 
+
+2. Proposed Solution 
+
+Vision 
+
+Create an AI-Agent driven framework capable of: 
+
+Collecting macroeconomic data 
+
+Validating data quality 
+
+Running statistical and ML-based analyses 
+
+Evaluating economic plausibility 
+
+Producing explainable recommendations 
+
+Generating complete audit documentation 
+
+The end objective is not to replace the model developer but to augment decision-making with evidence-based recommendations. 
+
+ 
+
+3. Business Objectives 
+
+Objective 
+
+Expected Benefit 
+
+Reduce Analyst Effort 
+
+60–70% reduction 
+
+Standardize MEV Selection 
+
+Consistent methodology 
+
+Increase Explainability 
+
+Stronger validation support 
+
+Improve Governance 
+
+Full audit trail 
+
+Accelerate Model Development 
+
+Faster implementation 
+
+Improve Regulatory Readiness 
+
+Better documentation 
+
+ 
+
+4. End-to-End Architecture 
+
+Portfolio Data 
+
++ 
+
+Macroeconomic Data 
+
+│ 
+
+▼ 
+
+Data Ingestion Agent 
+
+│ 
+
+▼ 
+
+Data Quality Agent 
+
+│ 
+
+▼ 
+
+Feature Engineering Agent 
+
+│ 
+
+▼ 
+
+Statistical Analysis Agent 
+
+│ 
+
+▼ 
+
+Machine Learning Selection Agent 
+
+│ 
+
+▼ 
+
+Economic Plausibility Agent 
+
+│ 
+
+▼ 
+
+Consensus Ranking Agent 
+
+│ 
+
+▼ 
+
+LLM Reasoning Agent 
+
+│ 
+
+▼ 
+
+Governance & Documentation Agent 
+
+│ 
+
+▼ 
+
+Final Recommendation Pack 
+
+The core agent chain follows the documented architecture of ingestion, quality validation, analytics, reasoning, governance, and final recommendation. 
+
+ 
+
+5. Data Ingestion Agent 
+
+Purpose 
+
+Acquire macroeconomic datasets from multiple sources. 
+
+Supported Sources 
+
+Automated Sources 
+
+RBI Data Portal 
+
+FRED 
+
+IMF 
+
+World Bank 
+
+OECD 
+
+Government Statistics Portals 
+
+Manual Sources 
+
+Excel 
+
+CSV 
+
+SharePoint 
+
+Data Lake 
+
+SQL Database 
+
+ 
+
+Key Activities 
+
+Source Validation 
+
+Checks: 
+
+Connectivity 
+
+File structure 
+
+Mandatory columns 
+
+Standardization 
+
+All datasets converted to: 
+
+Column 
+
+Date 
+
+Variable Name 
+
+Value 
+
+Frequency 
+
+Source System 
+
+Output 
+
+Clean standardized datasets ready for downstream processing. 
+
+ 
+
+6. Data Quality Agent 
+
+Purpose 
+
+Ensure statistical integrity before model execution. 
+
+ 
+
+Validation Rules 
+
+Completeness 
+
+Null values 
+
+Missing periods 
+
+Missing variables 
+
+Accuracy 
+
+Invalid values 
+
+Outlier detection 
+
+Threshold violations 
+
+Consistency 
+
+Duplicate records 
+
+Frequency mismatches 
+
+Temporal gaps 
+
+Structure 
+
+Data type checks 
+
+Format validation 
+
+ 
+
+Human-in-the-Loop Workflow 
+
+When issues are detected: 
+
+Issue Detected 
+
+↓ 
+
+DQ Report Generated 
+
+↓ 
+
+User Review 
+
+↓ 
+
+Approval 
+
+Supported remediation methods: 
+
+Mean Imputation 
+
+Median Imputation 
+
+Forward Fill 
+
+Backward Fill 
+
+Interpolation 
+
+Business Rule Based Repair 
+
+All activities are logged. 
+
+ 
+
+7. Feature Engineering Agent 
+
+Purpose 
+
+Prepare variables for advanced analysis. 
+
+ 
+
+Prerequisite 
+
+Inter-correlation analysis between MEVs. 
+
+ 
+
+Lag Discovery 
+
+Creates multiple lagged versions: 
+
+GDP 
+
+GDP_T-3 
+
+GDP_T-6 
+
+GDP_T-9 
+
+GDP_T-12 
+
+Similarly: 
+
+CPI 
+
+Inflation 
+
+Repo Rate 
+
+HPI 
+
+Unemployment 
+
+ 
+
+Derived Variables 
+
+Creates: 
+
+Percentage Change 
+
+MoM 
+
+QoQ 
+
+YoY 
+
+Rolling Statistics 
+
+Rolling Mean 
+
+Rolling Volatility 
+
+Moving Average 
+
+Transformations 
+
+Scaling 
+
+Standardization 
+
+Differencing 
+
+ 
+
+8. Statistical Analysis Agent 
+
+Purpose 
+
+Identify statistical relationships between portfolio performance and macroeconomic variables. 
+
+The documented framework already includes Pearson, Spearman, Mutual Information, and Granger Causality techniques. 
+
+ 
+
+Pearson Correlation 
+
+Measures: 
+
+Linear Relationship 
+
+Example: 
+
+Unemployment vs Default Rate 
+
+Output: 
+
+Correlation = 0.81 
+
+ 
+
+Spearman Correlation 
+
+Measures: 
+
+Monotonic Relationship 
+
+Useful where relationships are non-linear. 
+
+ 
+
+Mutual Information 
+
+Measures: 
+
+Non-linear Dependency 
+
+Captures hidden interactions missed by Pearson. 
+
+ 
+
+Granger Causality 
+
+Measures: 
+
+Predictive Capability 
+
+Answers: 
+
+Can unemployment predict defaults? 
+
+ 
+
+Additional Recommended Tests 
+
+VIF 
+
+Identifies: 
+
+Multicollinearity 
+
+Stability Analysis 
+
+Measures: 
+
+Rolling Correlation 
+
+Time Stability 
+
+ 
+
+9. Machine Learning Selection Agent 
+
+Purpose 
+
+Assess predictive importance of variables. 
+
+The architecture includes Random Forest, LASSO, XGBoost, and SHAP methodologies. 
+
+ 
+
+Random Forest 
+
+Provides: 
+
+Variable importance 
+
+Feature ranking 
+
+ 
+
+LASSO Regression 
+
+Provides: 
+
+Variable elimination 
+
+Sparse feature selection 
+
+ 
+
+XGBoost 
+
+Captures: 
+
+Complex interactions 
+
+Non-linear behavior 
+
+ 
+
+SHAP Analysis 
+
+Provides: 
+
+Local explainability 
+
+Global explainability 
+
+Business interpretation 
+
+ 
+
+10. Economic Plausibility Agent 
+
+Purpose 
+
+Validate business logic behind model findings. 
+
+Statistically significant variables are not always economically meaningful. 
+
+ 
+
+Validation Checks 
+
+Economic Relationship Validation 
+
+Example: 
+
+Condition 
+
+Expected Behaviour 
+
+Unemployment ↑ 
+
+Default Rate ↑ 
+
+HPI ↑ 
+
+Default Rate ↓ 
+
+Inflation ↑ 
+
+Affordability ↓ 
+
+ 
+
+Knowledge Sources 
+
+Regulatory guidance 
+
+Economic research papers 
+
+Existing portfolio experience 
+
+Internal model documents 
+
+ 
+
+Agent Output 
+
+Variable 
+
+Economically Plausible 
+
+Unemployment 
+
+Yes 
+
+CPI 
+
+Yes 
+
+Gold Price 
+
+Review Required 
+
+ 
+
+11. Consensus Ranking Agent 
+
+Purpose 
+
+Create a unified ranking from multiple techniques. 
+
+ 
+
+Weighting Framework 
+
+Technique 
+
+Weight 
+
+Pearson 
+
+10% 
+
+Spearman 
+
+10% 
+
+Mutual Information 
+
+15% 
+
+Granger 
+
+20% 
+
+LASSO 
+
+15% 
+
+RF 
+
+10% 
+
+XGBoost 
+
+10% 
+
+SHAP 
+
+10% 
+
+ 
+
+Example Output 
+
+Variable 
+
+Score 
+
+Unemployment 
+
+95 
+
+HPI 
+
+89 
+
+Repo Rate 
+
+84 
+
+Inflation 
+
+78 
+
+ 
+
+12. LLM Reasoning Agent 
+
+Purpose 
+
+Transform technical outputs into business recommendations. 
+
+The documented architecture includes an LLM Reasoning Agent that interprets results from the analytical stages. 
+
+ 
+
+Inputs 
+
+{ 
+
+"Pearson": {}, 
+
+"Spearman": {}, 
+
+"Granger": {}, 
+
+"LASSO": {}, 
+
+"SHAP": {} 
+
+} 
+
+ 
+
+Outputs 
+
+Recommendation 
+
+Example: 
+
+Unemployment was identified as the strongest candidate variable due to consistent selection across Pearson, Granger, SHAP and LASSO methods. 
+
+ 
+
+Risks 
+
+Example: 
+
+House Price Index demonstrates predictive value, but limited historical depth introduces stability concerns. 
+
+ 
+
+Documentation Narrative 
+
+Automatically generates: 
+
+Methodology 
+
+Assumptions 
+
+Selection rationale 
+
+ 
+
+13. Governance & Documentation Agent 
+
+Purpose 
+
+Support Model Risk Management (MRM). 
+
+The architecture explicitly identifies a Governance and Documentation Agent as part of the final control layer. 
+
+ 
+
+Generated Deliverables 
+
+Model Development Report 
+
+Contains: 
+
+Selected variables 
+
+Analytical evidence 
+
+Assumptions 
+
+ 
+
+Audit Pack 
+
+Contains: 
+
+Data Quality Logs 
+
+User decisions 
+
+Remediation history 
+
+ 
+
+Validation Pack 
+
+Contains: 
+
+Sensitivity analysis 
+
+Stability results 
+
+Model evidence 
+
+ 
+
+Executive Summary 
+
+One-page management report. 
+
+ 
+
+14. Technology Architecture 
+
+Front End 
+
+React 
+
+ 
+
+AI Orchestration 
+
+Azure AI Foundry Agents 
+
+LangGraph 
+
+Semantic Kernel 
+
+ 
+
+LLM Layer 
+
+Azure OpenAI GPT-5 
+
+Azure OpenAI GPT-4o 
+
+ 
+
+Statistical Layer 
+
+Python 
+
+Pandas 
+
+NumPy 
+
+SciPy 
+
+StatsModels 
+
+SHAP 
+
+XGBoost 
+
+Scikit-Learn 
+
+ 
+
+Storage Layer 
+
+Azure Data Lake 
+
+Databricks 
+
+SQL Server 
+
+Snowflake 
+
+ 
+
+Governance Layer 
+
+MLflow 
+
+Microsoft Purview 
+
+Azure Monitor 
+
+Azure Key Vault 
+
+ 
+
+15. Security, Risk & Compliance 
+
+Key Controls 
+
+Access Controls 
+
+RBAC 
+
+Azure Entra ID Integration 
+
+Data Protection 
+
+Encryption at rest 
+
+Encryption in transit 
+
+Model Governance 
+
+Version Control 
+
+Audit Trail 
+
+Approval Workflow 
+
+AI Controls 
+
+Grounded Prompting 
+
+Hallucination Monitoring 
+
+Human Approval Gate 
+
+ 
+
+16. Implementation Roadmap 
+
+Phase 1 (4 Weeks) 
+
+Foundation 
+
+Data Ingestion 
+
+Data Quality Agent 
+
+UI Development 
+
+ 
+
+Phase 2 (4 Weeks) 
+
+Analytics Layer 
+
+Pearson 
+
+Spearman 
+
+Granger 
+
+Mutual Information 
+
+ 
+
+Phase 3 (4 Weeks) 
+
+Advanced Analytics 
+
+LASSO 
+
+Random Forest 
+
+XGBoost 
+
+SHAP 
+
+ 
+
+Phase 4 (4 Weeks) 
+
+GenAI Enablement 
+
+Reasoning Agent 
+
+Documentation Agent 
+
+Governance Layer 
+
+ 
+
+17. Expected Business Outcomes 
+
+The solution is expected to deliver reduced analyst effort, consistent MEV selection, explainability, auditability, faster model development, and stronger governance outcomes. 
+
+Quantitative Benefits 
+
+KPI 
+
+Improvement 
+
+MEV Selection Time 
+
+60-70% Reduction 
+
+Documentation Effort 
+
+80% Reduction 
+
+Audit Readiness 
+
+Significant Improvement 
+
+Validation Support Effort 
+
+50% Reduction 
+
+Model Development Cycle 
+
+30-40% Faster 
+
+Conclusion 
+
+This solution evolves MEV selection from a single-technique correlation exercise into an enterprise-grade, AI-assisted model development capability. By combining statistical analysis, machine learning, human-in-the-loop governance, and LLM-based reasoning, the framework delivers a transparent, explainable, and regulator-friendly process for IFRS 9 Retail Home Loan portfolios while maintaining full auditability and model risk governance. 
+
+Executive Summary 
+
+Current vs Future State 
+
+Detailed Agent Architecture Diagram 
+
+Agent Interaction Sequence Diagram 
+
+Azure AI Foundry Architecture 
+
+LangGraph Workflow 
+
+Technology Stack Diagram 
+
+Security Architecture 
+
+Governance Framework 
+
+Human-in-the-Loop Design 
+
+RACI Matrix 
+
+NFRs 
+
+Implementation Roadmap 
+
+ROI Analysis 
+
+Risks & Mitigations 
+
+Appendix with Statistical Methodologies 
+
+This would be closer to a consulting-grade solution design document. 
+
